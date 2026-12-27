@@ -1,0 +1,27 @@
+-- dff_en: D flip-flop sa dozvolom upisa i asinhronim resetom
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity dff_en is
+  port (
+    clk, rst, en, d : in  std_logic;
+    q               : out std_logic
+  );
+end dff_en;
+
+architecture ponasanje of dff_en is
+begin
+
+  process (clk, rst)
+  begin
+    if rst = '1' then
+      q <= '0';
+    elsif clk'event and clk = '1' then
+      if en = '1' then
+        q <= d;
+      end if;
+    end if;
+  end process;
+
+end ponasanje;
